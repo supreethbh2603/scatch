@@ -1,0 +1,76 @@
+<%- include('./partials/header') %>
+
+<div class="w-full min-h-screen bg-gray-100 flex justify-center py-10">
+
+    <div class="w-[90%] md:w-[80%] lg:w-[70%] grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- LEFT: PROFILE CARD -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col items-center">
+            
+            <img src="/images/profile-pic.webp"
+     class="w-28 h-28 rounded-full object-cover border shadow-md">
+
+
+            <h2 class="text-2xl font-semibold mt-4"><%= user.fullname %></h2>
+            <p class="text-gray-600 mt-1"><%= user.email %></p>
+
+            <div class="mt-4 flex flex-col gap-2 w-full text-center">
+                <p class="py-2 bg-gray-200 rounded-md text-sm font-medium">
+                    Contact: <%= user.contact || "Not Provided" %>
+                </p>
+                <p class="py-2 bg-gray-200 rounded-md text-sm font-medium">
+                    Account Type: <%= user.isAdmin ? "Admin" : "User" %>
+                </p>
+            </div>
+
+            <a href="/users/logout"
+               class="mt-6 bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 w-full text-center">
+               Logout
+            </a>
+        </div>
+
+        <!-- RIGHT: ORDER HISTORY -->
+        <div class="md:col-span-2 bg-white shadow-md rounded-lg p-6">
+
+            <h2 class="text-2xl font-semibold mb-4">Your Orders</h2>
+
+            <% if(user.orders.length === 0){ %>
+                <p class="text-gray-600">You have not placed any orders yet.</p>
+            <% } %>
+
+            <% user.orders.forEach(order => { %>
+                <div class="border rounded-lg mb-5 p-4 flex flex-col gap-2 bg-gray-50">
+
+                    <h3 class="text-lg font-semibold">Order ID: <%= order._id %></h3>
+
+                    <p class="text-sm text-gray-600">
+                        Ordered On: <%= order.date ? order.date.toDateString() : "N/A" %>
+                    </p>
+
+                    <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <% order.items.forEach(item => { %>
+                            <div class="flex gap-4 p-3 bg-white rounded-lg shadow-sm">
+
+                                <img src="data:image;base64,<%= item.product.image.toString('base64') %>"
+                                     class="w-20 h-20 object-contain">
+
+                                <div>
+                                    <h4 class="font-semibold"><%= item.product.name %></h4>
+                                    <p class="text-gray-600 text-sm">Qty: <%= item.quantity %></p>
+                                    <p class="font-medium mt-1">₹ <%= item.product.price * item.quantity %></p>
+                                </div>
+
+                            </div>
+                        <% }) %>
+                    </div>
+
+                </div>
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('./partials/header') %>
+
+<div class="w-full h-screen flex flex-col justify-center items-center">
+    <h1 class="text-3xl font-bold text-green-600">Order Placed Successfully!</h1>
+    <p class="mt-3 text-xl">Order ID: <%= order.orderId %></p>
+
+    <a href="/shop" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded">
+        Continue Shopping
+    </a>
+</div>
+
+<%- include('./partials/footer') %>
